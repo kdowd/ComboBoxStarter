@@ -28,8 +28,28 @@ namespace ComboBoxStarter
 
         private void updateImageSlot(string s = "")
         {
-            blue.Visibility = Visibility.Visible;
 
+
+            // Ensure 'sp' is a StackPanel and iterate over its children using the Children property
+            foreach (UIElement child in sp.Children)
+            {
+                child.Visibility = Visibility.Collapsed; // or Visibility.Hidden
+            }
+
+            if (s == "dave")
+            {
+                blue.Visibility = Visibility.Visible;
+            }
+
+            if (s == "jane")
+            {
+                green.Visibility = Visibility.Visible;
+            }
+
+            if (s == "valerie")
+            {
+                red.Visibility = Visibility.Visible;
+            }
 
         }
 
@@ -39,6 +59,7 @@ namespace ComboBoxStarter
 
             string userChoice = ((ComboBoxItem)temp.SelectedItem).Content.ToString() ?? "";
             userChoice = userChoice.ToLower();
+            //MessageBox.Show($"{userChoice}");
             if (userChoice.Count() > 0)
             {
 
@@ -46,37 +67,7 @@ namespace ComboBoxStarter
                 if (userChoice != null)
 
                 {
-                    switch (userChoice)
-
-                    {
-
-                        case "dave":
-
-                            MessageBox.Show($"{userChoice}");
-
-                            updateImageSlot("red.png");
-
-                            break;
-
-                        case "phil":
-
-                            MessageBox.Show($"{userChoice}");
-
-                            updateImageSlot("green.png");
-
-                            break;
-
-                        case "valerie":
-
-                            MessageBox.Show($"{userChoice}");
-
-                            updateImageSlot("blue.png");
-
-                            break;
-
-                    }
-
-
+                    updateImageSlot(userChoice);
 
                 }
             }

@@ -52,10 +52,8 @@
         </ComboBox>
 
 
-        <WrapPanel Grid.Row="2" HorizontalAlignment="Center"  >
-            <GroupBox x:Name="PeopleStack">
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Center" x:Name="sp" >
 
-            </GroupBox>
             <Image Source="/Assets/blue.png" Width="128" x:Name="blue" Visibility="Collapsed"></Image>
             <Image Source="/Assets/red.png" Width="128" x:Name="red" Visibility="Collapsed"></Image>
             <Image Source="/Assets/green.png" Width="128" x:Name="green" Visibility="Collapsed"></Image>
